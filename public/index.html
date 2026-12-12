@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova Mobile Accessories | Inventory System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>TechNova Mobile Accessories</h1>
+            <p>Inventory Management System — Powered by Microsoft SQL Server 2022</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Add New Accessory Form -->
+        <section class="card">
+            <h2>+ Add New Accessory</h2>
+            <form id="addForm" class="grid-form">
+                <input type="text" id="item_name" placeholder="Item Name (e.g., 9D Tempered Glass)" required>
+                <input type="text" id="compatible_model" placeholder="Compatible Model (e.g., iPhone 15 / Pixel 6a)" required>
+                <select id="category_id" required>
+                    <option value="">Select Category...</option>
+                </select>
+                <input type="number" id="unit_price" placeholder="Unit Price (Rs.)" step="0.01" min="1" required>
+                <input type="number" id="stock_qty" placeholder="Stock Quantity" min="0" required>
+                <input type="text" id="supplier_name" placeholder="Supplier Name (Optional)">
+                <button type="submit" class="btn-primary">Add to Inventory</button>
+            </form>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section class="card">
+            <div class="toolbar">
+                <h2>Current Inventory</h2>
+                <div class="filters">
+                    <input type="text" id="searchInput" placeholder="Search item or phone model...">
+                    <select id="filterCategory">
+                        <option value="">All Categories</option>
+                    </select>
+                    <button onclick="loadAccessories()" class="btn-secondary">Filter</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Item Name</th>
+                            <th>Compatible Model</th>
+                            <th>Category (Aisle)</th>
+                            <th>Unit Price (Rs.)</th>
+                            <th>Stock Qty</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Category Summary Report -->
+        <section class="card">
+            <h2>Category Stock & Valuation Report</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Aisle</th>
+                            <th>Total Products</th>
+                            <th>Total Units</th>
+                            <th>Total Stock Value (Rs.)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="summaryTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
